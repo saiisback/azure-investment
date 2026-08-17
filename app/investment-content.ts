@@ -3,6 +3,8 @@ export type Strategy = {
     | "Real Estate"
     | "Private Companies"
     | "Public Markets"
+    | "Private Credit"
+    | "Infrastructure"
     | "Strategic Opportunities";
   eyebrow: string;
   title: string;
@@ -21,6 +23,32 @@ export type ProofPoint = {
   value: string;
   title: string;
   description: string;
+};
+
+export type OpportunityFocus = {
+  category: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+};
+
+export type InvestmentProcessItem = {
+  title: "Originate" | "Test" | "Commit" | "Steward";
+  description: string;
+};
+
+export type PerspectiveFeature = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+};
+
+export type PerspectiveLink = {
+  title: string;
+  label: string;
+  href: "#investments" | "#approach";
 };
 
 export const navigation = [
@@ -60,13 +88,102 @@ export const strategies: Strategy[] = [
     metricLabel: "Research before reaction",
   },
   {
+    name: "Private Credit",
+    eyebrow: "Structured income",
+    title: "Income with discipline",
+    description:
+      "We evaluate asset-backed and cash-flow lending where thoughtful structure can support resilient income and protect capital.",
+    metric: "04",
+    metricLabel: "Structure before scale",
+  },
+  {
+    name: "Infrastructure",
+    eyebrow: "Essential systems",
+    title: "Systems that move economies",
+    description:
+      "We seek durable infrastructure connected to energy, transport, water, and the long-term needs of growing communities.",
+    metric: "05",
+    metricLabel: "Built around essential demand",
+  },
+  {
     name: "Strategic Opportunities",
     eyebrow: "Selective conviction",
     title: "Capital for uncommon moments",
     description:
       "We evaluate distinctive situations that sit beyond traditional mandates while maintaining clear downside discipline.",
-    metric: "04",
+    metric: "06",
     metricLabel: "Flexible where insight matters",
+  },
+];
+
+export const opportunityFocus: OpportunityFocus[] = [
+  {
+    category: "Real Estate",
+    title: "Cities shaped for lasting demand",
+    description:
+      "Places where design, access, and active stewardship can strengthen value over time.",
+    image: "/images/azure-focus-real-estate.png",
+    alt: "Coastal mixed-use district with contemporary architecture",
+  },
+  {
+    category: "Private Companies",
+    title: "Backing the people who build",
+    description:
+      "Founder-led businesses with capable teams, durable advantages, and room to grow.",
+    image: "/images/azure-focus-private-company.png",
+    alt: "Operators collaborating inside an advanced manufacturing facility",
+  },
+  {
+    category: "Public Markets",
+    title: "Research before reaction",
+    description:
+      "Listed opportunities examined through quality, resilience, and disciplined valuation.",
+    image: "/images/azure-focus-public-markets.png",
+    alt: "Investment researchers reviewing market information",
+  },
+];
+
+export const investmentProcess: InvestmentProcessItem[] = [
+  {
+    title: "Originate",
+    description:
+      "Find situations where access, timing, and insight create a genuine edge.",
+  },
+  {
+    title: "Test",
+    description:
+      "Challenge the thesis through research, underwriting, and downside scenarios.",
+  },
+  {
+    title: "Commit",
+    description:
+      "Allocate with conviction when risk, structure, and alignment meet our standard.",
+  },
+  {
+    title: "Steward",
+    description:
+      "Stay engaged, measure progress, and protect long-term value after investment.",
+  },
+];
+
+export const perspectiveFeature: PerspectiveFeature = {
+  title: "Perspective across markets",
+  description:
+    "Property, enterprise, credit, listed markets, and infrastructure behave differently. We study how they connect before capital moves.",
+  image: "/images/azure-perspectives-infrastructure.png",
+  alt: "Modern energy and water infrastructure in a coastal landscape",
+};
+
+export const perspectiveLinks: PerspectiveLink[] = [
+  {
+    title: "Why diversification needs one investment lens",
+    label: "Investment perspective",
+    href: "#investments",
+  },
+  {
+    title: "What patient capital changes",
+    label: "Decision framework",
+    href: "#approach",
   },
 ];
 
@@ -93,10 +210,10 @@ export const pillars: Pillar[] = [
 
 export const proofPoints: ProofPoint[] = [
   {
-    value: "04",
-    title: "Investment pillars",
+    value: "06",
+    title: "Investment areas",
     description:
-      "A focused mandate spanning real assets, enterprise, listed markets, and selective situations.",
+      "A connected mandate spanning real assets, enterprise, credit, listed markets, infrastructure, and selective situations.",
   },
   {
     value: "Long view",
@@ -115,6 +232,7 @@ export const sectors = [
   "Property",
   "Growth Equity",
   "Listed Markets",
+  "Private Credit",
   "Infrastructure",
   "Strategic Capital",
 ] as const;
