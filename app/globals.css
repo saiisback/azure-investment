@@ -73,28 +73,8 @@ svg {
 .outer-canvas {
   width: 100%;
   min-height: 100vh;
-  padding: 68px max(32px, 5vw) 84px;
+  padding: 32px max(32px, 5vw) 84px;
   overflow: hidden;
-}
-
-.outer-brand {
-  display: grid;
-  place-items: center;
-  width: min(300px, 54vw);
-  height: 96px;
-  margin: 0 auto 38px;
-  padding: 0 18px;
-  overflow: hidden;
-  border: 1px solid rgba(244, 240, 232, 0.22);
-  border-radius: 15px;
-  background: var(--ivory);
-}
-
-.outer-brand img {
-  display: block;
-  width: calc(100% + 16px);
-  height: auto;
-  transform: translateY(-10%);
 }
 
 .site-frame {
@@ -868,11 +848,6 @@ svg {
     padding-left: 24px;
   }
 
-  .outer-brand {
-    width: 280px;
-    height: 90px;
-  }
-
   .hero {
     min-height: 680px;
   }
@@ -973,7 +948,6 @@ svg {
     padding: 0;
   }
 
-  .outer-brand,
   .desktop-nav,
   .header-cta {
     display: none;

@@ -38,10 +38,6 @@ function PillarIcon({ name }: { name: Pillar["icon"] }) {
 export default function Home() {
   return (
     <main id="top" className="outer-canvas">
-      <div className="outer-brand" aria-hidden="true">
-        <Image src="/logo.png" alt="" width={1920} height={819} priority />
-      </div>
-
       <div className="site-frame">
         <section className="hero" aria-labelledby="hero-title">
           <Image
