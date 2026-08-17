@@ -2,7 +2,11 @@ import Image from "next/image";
 import InvestmentExplorer from "./components/investment-explorer";
 import SiteHeader from "./components/site-header";
 import {
+  investmentProcess,
+  opportunityFocus,
   pillars,
+  perspectiveFeature,
+  perspectiveLinks,
   proofPoints,
   sectors,
   type Pillar,
@@ -95,6 +99,48 @@ export default function Home() {
         </section>
 
         <section
+          className="focus-section"
+          aria-labelledby="focus-title"
+        >
+          <header className="focus-heading">
+            <h2 id="focus-title">
+              Opportunities <em>in focus.</em>
+            </h2>
+            <p>
+              Three distinct markets, viewed through one disciplined
+              investment lens.
+            </p>
+          </header>
+
+          <div className="focus-gallery">
+            {opportunityFocus.map((item, index) => (
+              <article
+                className={`focus-card${index === 0 ? " focus-card--feature" : ""}`}
+                key={item.category}
+              >
+                <div className="focus-card__media">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(max-width: 760px) 100vw, (max-width: 1024px) 90vw, 58vw"
+                        : "(max-width: 760px) 100vw, (max-width: 1024px) 44vw, 28vw"
+                    }
+                  />
+                </div>
+                <div className="focus-card__caption">
+                  <p>{item.category}</p>
+                  <h3>{item.title}</h3>
+                  <span>{item.description}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
           id="about"
           className="story-section"
           aria-labelledby="story-title"
@@ -123,7 +169,7 @@ export default function Home() {
               ))}
             </div>
 
-            <div id="insights" className="story-media">
+            <div className="story-media">
               <div className="story-media__main">
                 <Image
                   src="/images/azure-story-main.png"
@@ -146,6 +192,28 @@ export default function Home() {
 
         <section
           id="approach"
+          className="process-section"
+          aria-labelledby="process-title"
+        >
+          <header className="process-heading">
+            <h2 id="process-title">How we invest</h2>
+            <p>
+              One decision framework connects every asset class and every
+              stage of ownership.
+            </p>
+          </header>
+
+          <div className="process-grid">
+            {investmentProcess.map((item) => (
+              <article className="process-item" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
           className="sector-strip"
           aria-labelledby="sector-title"
         >
@@ -154,6 +222,36 @@ export default function Home() {
             {sectors.map((sector) => (
               <span key={sector}>{sector}</span>
             ))}
+          </div>
+        </section>
+
+        <section
+          id="insights"
+          className="perspectives-section"
+          aria-labelledby="perspectives-title"
+        >
+          <div className="perspectives-media">
+            <Image
+              src={perspectiveFeature.image}
+              alt={perspectiveFeature.alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 55vw"
+            />
+          </div>
+
+          <div className="perspectives-copy">
+            <h2 id="perspectives-title">{perspectiveFeature.title}</h2>
+            <p>{perspectiveFeature.description}</p>
+
+            <div className="perspectives-links">
+              {perspectiveLinks.map((item) => (
+                <a href={item.href} key={item.title}>
+                  <span>{item.label}</span>
+                  <strong>{item.title}</strong>
+                  <b aria-hidden="true">↗</b>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
