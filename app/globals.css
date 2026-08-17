@@ -346,29 +346,6 @@ svg {
   line-height: 1.55;
 }
 
-.scroll-cue {
-  position: absolute;
-  bottom: 42px;
-  left: 38px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.scroll-cue span {
-  display: grid;
-  width: 34px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  border-radius: 999px;
-  color: white;
-}
-
 .investment-section,
 .story-section,
 .sector-strip {
@@ -1009,16 +986,6 @@ svg {
 
   .hero__copy > p:not(.eyebrow) {
     max-width: 430px;
-  }
-
-  .scroll-cue {
-    bottom: 24px;
-    left: 20px;
-  }
-
-  .scroll-cue span {
-    width: 30px;
-    height: 38px;
   }
 
   .investment-section,

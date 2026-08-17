@@ -65,10 +65,6 @@ export default function Home() {
             </a>
           </div>
 
-          <a className="scroll-cue" href="#investments">
-            <span aria-hidden="true">↓</span>
-            Scroll to discover
-          </a>
         </section>
 
         <section
