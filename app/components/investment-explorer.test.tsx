@@ -29,4 +29,21 @@ describe("InvestmentExplorer", () => {
     ).toBeVisible();
     expect(screen.getByText("03")).toBeVisible();
   });
+
+  it.each([
+    ["Private Credit", "Income with discipline", "04"],
+    ["Infrastructure", "Systems that move economies", "05"],
+  ] as const)("switches to %s", async (name, title, metric) => {
+    const user = userEvent.setup();
+    render(<InvestmentExplorer />);
+
+    await user.click(screen.getByRole("button", { name }));
+
+    expect(screen.getByRole("button", { name })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("heading", { name: title })).toBeVisible();
+    expect(screen.getByText(metric)).toBeVisible();
+  });
 });
