@@ -80,19 +80,21 @@ svg {
 .outer-brand {
   display: grid;
   place-items: center;
-  width: min(420px, 54vw);
-  height: 142px;
-  margin: 0 auto 52px;
-  padding: 18px 32px;
+  width: min(300px, 54vw);
+  height: 96px;
+  margin: 0 auto 38px;
+  padding: 0 18px;
+  overflow: hidden;
   border: 1px solid rgba(244, 240, 232, 0.22);
-  border-radius: 20px;
+  border-radius: 15px;
   background: var(--ivory);
 }
 
 .outer-brand img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  display: block;
+  width: calc(100% + 16px);
+  height: auto;
+  transform: translateY(-10%);
 }
 
 .site-frame {
@@ -867,8 +869,8 @@ svg {
   }
 
   .outer-brand {
-    width: 360px;
-    height: 126px;
+    width: 280px;
+    height: 90px;
   }
 
   .hero {
